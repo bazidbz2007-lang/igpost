@@ -4,6 +4,7 @@ on:
   schedule:
     # Bangkok = UTC+7: 07:00, 12:30, 17:00, 19:00 (TUKARIS), 20:00 (+ a late retry for each slot in case GitHub skips one)
     - cron: "0 0 * * *"
+    - cron: "0 5 * * *"     # 12:00 TUKARIS
     - cron: "30 5 * * *"
     - cron: "0 10 * * *"
     - cron: "0 13 * * *"
