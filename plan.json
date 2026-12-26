@@ -292,5 +292,13 @@
   "folder": "TUKARIS/stock16",
   "video": "stock16.mp4",
   "account": "tukaris"
+ },
+ {
+  "date": "2026-12-28",
+  "time": "19:00",
+  "key": "r24",
+  "folder": "TUKARIS/stock15",
+  "video": "stock15.mp4",
+  "account": "tukaris"
  }
 ]
