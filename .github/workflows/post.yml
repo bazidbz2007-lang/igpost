@@ -29,6 +29,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main     # newest posted.log, even if this run waited behind another one
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -37,11 +39,22 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
         run: python poster.py
       - name: save posted.log
+        if: always()      # one page can fail after the other has already posted
         run: |
-          if [ -n "$(git status --porcelain posted.log)" ]; then
-            git config user.name "igpost-bot"
-            git config user.email "igpost-bot@users.noreply.github.com"
-            git add posted.log
-            git commit -m "posted"
-            git push
-          fi
+          git diff -U0 -- posted.log | sed -n '/^+[^+]/s/^+//p' > "$RUNNER_TEMP/new.log"
+          [ -s "$RUNNER_TEMP/new.log" ] || exit 0
+          git config user.name "igpost-bot"
+          git config user.email "igpost-bot@users.noreply.github.com"
+          # someone may push while we post: take the newest main, add our lines, try again
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if git fetch -q origin main && git reset -q --hard FETCH_HEAD; then
+              while IFS= read -r l; do grep -qxF -- "$l" posted.log || printf '%s\n' "$l" >> posted.log; done < "$RUNNER_TEMP/new.log"
+              git diff --quiet -- posted.log && exit 0
+              git add posted.log
+              git commit -q -m "posted"
+              git push -q origin HEAD:main && exit 0
+            fi
+            sleep $((i * 3))
+          done
+          echo "::error::posted but could not save posted.log"; cat "$RUNNER_TEMP/new.log"
+          exit 1
