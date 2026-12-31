@@ -348,5 +348,13 @@
   "folder": "TUKARIS/clip-surreal-cash",
   "video": "clip-surreal-cash.mp4",
   "account": "tukaris"
+ },
+ {
+  "date": "2027-01-01",
+  "time": "12:30",
+  "key": "r30",
+  "folder": "TUKARIS/stock13",
+  "video": "stock13.mp4",
+  "account": "tukaris"
  }
 ]
