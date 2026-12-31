@@ -356,5 +356,13 @@
   "folder": "TUKARIS/stock13",
   "video": "stock13.mp4",
   "account": "tukaris"
+ },
+ {
+  "date": "2027-01-02",
+  "time": "12:30",
+  "key": "r31",
+  "folder": "TUKARIS/stock34",
+  "video": "stock34.mp4",
+  "account": "tukaris"
  }
 ]
